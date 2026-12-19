@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile tools/generate.py tools/nexa/*.py
+      - run: python3 -c "import yaml,sys;yaml.safe_load(open('.github/workflows/build.yml'))"
