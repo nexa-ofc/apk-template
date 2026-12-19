@@ -162,14 +162,12 @@ rootProject.name = "app"
 include(":app")
 """)
     w("build.gradle.kts", """plugins {
-    id("com.android.application") version "8.9.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    id("com.android.application") version "9.5.0" apply false
 }
 """)
     w("gradle.properties", "org.gradle.jvmargs=-Xmx3g\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\n")
     w("app/build.gradle.kts", """plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 android {
     namespace = "@PKG@"
@@ -195,7 +193,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     splits {
         abi {
             isEnable = @ABI@
